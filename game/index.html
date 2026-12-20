@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AURORA POST — 18 Sorties, 6 Terrains, 5 Aircraft</title>
+<title>AURORA POST — 24 Sorties, 7 Terrains, 7 Aircraft</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#07111f;color:#eef6ff;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
 #wrap{max-width:1440px;margin:0 auto;padding:10px}
@@ -31,7 +31,7 @@ kbd{background:#22344f;border:1px solid #7fa8cf;border-bottom-width:3px;border-r
 #done p{font-size:21px;line-height:1.6}
 @media(max-width:900px){.cols{grid-template-columns:1fr}.box{max-height:180px}h1{font-size:20px}}
 </style></head><body><div id="wrap">
-<header><div><h1>AURORA <span>POST</span> ✈</h1><div class="sub">18 SORTIES · 6 TERRAINS · 5 AIRCRAFT · 12 REFITS · 6 LIVERIES · 6 MISSION TYPES · 20 FEATS · STORM FRONTS · NIGHT MAIL</div></div>
+<header><div><h1>AURORA <span>POST</span> ✈</h1><div class="sub">24 SORTIES · 7 TERRAINS · 7 AIRCRAFT · 12 REFITS · 6 LIVERIES · 6 MISSION TYPES · 24 FEATS · STORM FRONTS · NIGHT MAIL</div></div>
 <div class="sub" id="career">Career: 0 sorties · 0 pts · 0 feats</div></header>
 <div id="stage">
 <canvas id="cv" width="1400" height="800"></canvas>
@@ -44,8 +44,8 @@ kbd{background:#22344f;border:1px solid #7fa8cf;border-bottom-width:3px;border-r
 
 <div class="panel show" id="menu">
  <div class="cols">
-  <div class="box"><h2>✈ 18 SORTIES — PICK YOUR ROUTE</h2><div id="missions"></div></div>
-  <div class="box"><h2>🛩 5 AIRCRAFT — HANGAR</h2><div id="planes"></div>
+  <div class="box"><h2>✈ 24 SORTIES — PICK YOUR ROUTE</h2><div id="missions"></div></div>
+  <div class="box"><h2>🛩 7 AIRCRAFT — HANGAR</h2><div id="planes"></div>
    <h2 style="margin-top:14px">🎚 DIFFICULTY</h2><div id="diffs"></div>
    <h2 style="margin-top:14px">🔧 12 REFITS · 🎨 6 LIVERIES</h2><div id="refits"></div><div id="liveries"></div></div>
   <div class="box"><h2>📋 FLIGHT BRIEFING</h2><div id="brief"></div>
@@ -74,7 +74,8 @@ const TERRAINS={
  canyon:{name:'Red Canyon',sky:['#8fd0f2','#fdebd0'],far:'#a85b3a',near:'#8a3b26',ground:'#c97b4a',accent:'#ffd166',sun:'#fff0a0'},
  city:{name:'Harbour City',sky:['#5a7fb8','#f2c48d'],far:'#44557a',near:'#2c3a5c',ground:'#4a5a74',accent:'#ffd166',sun:'#ffb26b'},
  snow:{name:'Snowfield Night',sky:['#0b1e3f','#274b73'],far:'#7fa3c7',near:'#cfe3f5',ground:'#e8f2fb',accent:'#7ef0c9',sun:'#f4f7ff'},
- oasis:{name:'Desert Oasis',sky:['#79c7e3','#fdf0c0'],far:'#d9a45b',near:'#b97f35',ground:'#e6c078',accent:'#2a9d8f',sun:'#fff3b0'}};
+ oasis:{name:'Desert Oasis',sky:['#79c7e3','#fdf0c0'],far:'#d9a45b',near:'#b97f35',ground:'#e6c078',accent:'#2a9d8f',sun:'#fff3b0'},
+ volcano:{name:'Volcano Isle',sky:['#3b2f4a','#ff9a5c'],far:'#4a2c3a',near:'#5c2e2e',ground:'#3a2a33',accent:'#ff6b35',sun:'#ffb26b'}};
 const TYPES={rings:'Ring Run',mail:'Mail Drop',rescue:'Rescue Drop',photo:'Photo Recon',fire:'Firefighting',cargo:'Cargo Drop'};
 // name, terrain, type, rings, timeOfDay, weather, wind, par seconds, story
 const MISSIONS=[
@@ -95,13 +96,21 @@ const MISSIONS=[
  ['Ember Canyon','canyon','fire',9,'dusk','storm',16,105,'Embers on the wind; soak every marked stand.'],
  ['Midnight City Circuit','city','photo',9,'night','calm',6,100,'Map the lit avenues for the harbour festival.'],
  ['Polar Express','snow','cargo',10,'dawn','breeze',12,110,'Fuel drums for the research dome, aurora fading.'],
- ['The Long Aurora','alpine','rescue',12,'night','storm',19,120,'The final route: every skill, one long night.']];
+ ['The Long Aurora','alpine','rescue',12,'night','storm',19,120,'The final route: every skill, one long night.'],
+ ['Ember Isle Survey','volcano','photo',8,'dusk','breeze',12,95,'Photograph the crater lake before the ash plume turns.'],
+ ['Ashfall Evacuation','volcano','rescue',9,'night','storm',18,105,'Drop beacons for the village below the lava road.'],
+ ['Fjord Ferry Post','coast','mail',9,'dawn','breeze',10,95,'Nine fjord villages, one mail sack, no road at all.'],
+ ['Canyon River Rescue','canyon','rescue',10,'noon','storm',17,110,'Rafters stranded where the rapids meet the falls.'],
+ ['City Festival Flypast','city','rings',12,'dusk','calm',6,110,'Twelve gates over the festival lights — make it pretty.'],
+ ['Aurora Grand Tour','snow','rings',14,'night','breeze',11,130,'The grand tour: fourteen gates under the full aurora.']];
 const PLANES=[
  {name:'Kestrel K-1',role:'Trainer · forgiving',color:'#e63946',trim:'#ffd166',speed:1,agility:1,hull:1,fuel:1,desc:'The school plane. Gentle stall, honest gauges.'},
  {name:'Albatross A-7',role:'Mail plane · long range',color:'#f4f1de',trim:'#e07a5f',speed:.95,agility:.9,hull:1.1,fuel:1.5,desc:'Big tanks, big heart, carries the night mail.'},
  {name:'Viper V-9',role:'Racer · very fast',color:'#3a86ff',trim:'#ffbe0b',speed:1.35,agility:1.25,hull:.75,fuel:.8,desc:'A dart with a propeller. Rings come quickly.'},
  {name:'Mammoth M-4',role:'Cargo hauler · tough',color:'#588157',trim:'#dad7cd',speed:.85,agility:.75,hull:1.6,fuel:1.3,desc:'Shrugs off gusts and rough strips alike.'},
- {name:'Aurora X-1',role:'Experimental · night ops',color:'#7209b7',trim:'#4cc9f0',speed:1.15,agility:1.15,hull:.9,fuel:1.1,desc:'Lit panel, aurora paint, built for the dark routes.'}];
+ {name:'Aurora X-1',role:'Experimental · night ops',color:'#7209b7',trim:'#4cc9f0',speed:1.15,agility:1.15,hull:.9,fuel:1.1,desc:'Lit panel, aurora paint, built for the dark routes.'},
+ {name:'Seaplane S-3',role:'Harbour hopper · steady',color:'#06d6a0',trim:'#118ab2',speed:.92,agility:1.05,hull:1.25,fuel:1.2,desc:'Floats, patience, and a kettle in the back.'},
+ {name:'Comet C-12',role:'Interceptor · extreme',color:'#ef476f',trim:'#ffd166',speed:1.5,agility:1.35,hull:.65,fuel:.7,desc:'Blink and the ring is behind you. Experts only.'}];
 const DIFFS=[['Cadet',.7,'Wide rings, soft wind, generous fuel'],['Pilot',1,'The route as charted'],['Ace',1.45,'Tight rings, hard gusts, thin fuel']];
 const REFITS=[
  ['Standard Fit','No changes — as the factory made her',{}],
@@ -117,7 +126,7 @@ const REFITS=[
  ['Ace Rig','+12% speed & agility, -20% hull',{speed:1.12,agility:1.12,hull:.8}],
  ['Postmaster Special','+25% fuel & hull, the full mail spec',{fuel:1.25,hull:1.25}]];
 const LIVERIES=[['Factory',''],['Sunset Stripe','#ff7b54'],['Mint Post','#2ec4b6'],['Royal Mail','#4361ee'],['Desert Sand','#d9a45b'],['Aurora Violet','#7209b7']];
-const FEATS=['First Delivery','Ring Streak ×5','Perfect Landing','Storm Rider','Night Owl','All 6 Terrains','All 5 Aircraft','Photo Ace','Fire Watch','Rescue Hero','Speed Demon','Fuel Miser','Untouchable','Canyon Rat','City Slicker','Polar Bear','Desert Fox','Aurora Chaser','Veteran ×10','Legend ×18'];
+const FEATS=['First Delivery','Ring Streak ×5','Perfect Landing','Storm Rider','Night Owl','All 6 Terrains','All 5 Aircraft','Photo Ace','Fire Watch','Rescue Hero','Speed Demon','Fuel Miser','Untouchable','Canyon Rat','City Slicker','Polar Bear','Desert Fox','Aurora Chaser','Veteran ×10','Legend ×18','Volcano Walker','Grand Tour','Comet Rider','Seaplane Skipper'];
 let sel={m:0,p:0,d:1,r:0,l:0};
 let career=JSON.parse(localStorage.getItem('auroraPost')||'{"sorties":0,"points":0,"feats":[]}');
 function saveCareer(){localStorage.setItem('auroraPost',JSON.stringify(career));
@@ -137,7 +146,7 @@ function buildMenu(){
  $('brief').innerHTML=`<b style="font-size:19px">${m[0]}</b><br>${m[8]}<br>🗺 ${TERRAINS[m[1]].name} · ${TYPES[m[2]]} · ${m[3]} rings then runway<br>🌅 ${m[4]} · 🌦 ${m[5]} · 💨 wind ${m[6]} kt · ⏱ par ${m[7]}s · ${DIFFS[sel.d][0]}`;
  const bar=(l,v)=>`<div>${l}<div class="bar"><i style="width:${Math.min(100,v*62)}%"></i></div></div>`;
  $('pstats').innerHTML=bar('Speed',p.speed)+bar('Agility',p.agility)+bar('Hull',p.hull)+bar('Fuel',p.fuel);
- $('feats').innerHTML='<b style="color:#ffc857">🏅 20 FEATS</b><br>'+FEATS.map(f=>(career.feats.includes(f)?'★ ':'☆ ')+f).join(' · ');
+ $('feats').innerHTML='<b style="color:#ffc857">🏅 24 FEATS</b><br>'+FEATS.map(f=>(career.feats.includes(f)?'★ ':'☆ ')+f).join(' · ');
  saveCareer();
 }
 // ---------- flight state ----------
